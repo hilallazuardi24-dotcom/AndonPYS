@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Sistem Downtime Produksi</title>
+<meta name="description" content="Andon digital dan sistem downtime produksi: pencatatan otomatis, monitoring, dashboard, dan export Excel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="assets/css/style.css"></head><body>
+<header><div><h1>Sistem Downtime Produksi</h1><small>Andon digital: Area A (A1–A18) dan Area B (B1–B27)</small></div><div class="lg"><img src="assets/img/logo-pcd.png" alt="PCD"><img src="assets/img/logo-new-balance.png" alt="New Balance"></div></header>
+<nav id="nv"></nav>
+<main>
+<section id="andon" hidden><div id="ab"></div>
+<div class="ctl"><button class="btn y" id="sim">Demo: picu Andon acak</button><button class="btn o" id="bz"></button><label style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input type="checkbox" id="dm" style="width:20px;min-height:20px"> Mode demo: 1 detik = 1 menit</label></div>
+<div class="lgd"><span><i style="background:var(--ok)"></i>Normal</span><span><i style="background:var(--bad)"></i>Menunggu pengawas</span><span><i style="background:var(--wn)"></i>Sedang ditangani</span></div>
+<h3>Area A</h3><div class="an" id="aa"></div><h3>Area B</h3><div class="an" id="bb"></div></section>
+<section id="mon" hidden><div id="mb2"></div><div class="ctl"><div><label for="mA">Area</label><select id="mA"><option value="">Semua</option><option value="A">Area A</option><option value="B">Area B</option></select></div><div><label for="mI">Issue</label><select id="mI"></select></div></div><div id="mt"></div>
+<div class="g g2"><div class="c"><h3>Log notifikasi</h3><div id="lg"></div></div></div></section>
+<section id="dash" hidden><div class="ctl"><div><label for="per">Periode</label><select id="per"><option value="d">Harian (hari ini)</option><option value="7" selected>7 hari terakhir</option><option value="m">Bulanan (bulan ini)</option><option value="y">Tahunan (tahun ini)</option></select></div><div><label for="fl">Area</label><select id="fl"><option value="">Semua area</option><option value="A">Area A</option><option value="B">Area B</option></select></div><div><label for="tg">Batas atas DT (% dari 8 jam kerja)</label><input id="tg" type="number" min="1" max="50" step="0.5"><span id="tm" class="mu"></span></div></div><div id="dc"></div></section>
+<section id="exp" hidden><h2>Export data downtime ke Excel</h2><div class="c"><div class="ctl"><div><label for="xf">Dari tanggal</label><input type="date" id="xf"></div><div><label for="xt">Sampai tanggal</label><input type="date" id="xt"></div><div><label for="xa">Area</label><select id="xa"><option value="">Semua</option><option value="A">Area A</option><option value="B">Area B</option></select></div><div><label for="xi">Issue</label><select id="xi"></select></div><div id="xg"><button class="btn y" id="xb">Unduh Excel (.xlsx)</button></div></div><p id="xn" class="mu"></p><p id="xm"></p><p class="mu">File berisi tiga sheet: Data Downtime, Ringkasan per Line, dan Ringkasan per Issue. Hanya downtime yang sudah selesai yang diekspor.</p></div><div class="c ov" id="xp"></div></section>
+<section id="sop" hidden><h2>SOP downtime: swimlane peran dan alur kerja</h2><p class="mu">Dibaca dari kiri ke kanan. Setiap baris adalah satu peran.</p><div class="c sw ov" id="sw"></div></section>
+</main><div id="toast"></div><div id="md" hidden><div id="mb"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="assets/js/app.js"></script></body></html>
